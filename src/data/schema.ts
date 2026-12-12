@@ -26,6 +26,7 @@ export function siteGraph() {
         "@type": "Locksmith",
         "@id": BUSINESS_ID,
         name: SITE.name,
+        legalName: SITE.legalName,
         url: `${SITE.url}/`,
         telephone: SITE.phone.display,
         email: SITE.email,

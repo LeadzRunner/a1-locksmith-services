@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 const HERO = photo("technician-drilling-apartment-door-lock");
 
-// Only approved claims (client-rules memory): 10+ years, price before work,
+// Only approved claims (client-rules memory): MD license #297, 10+ years, price before work,
 // 30 days on labor, hours 6 AM-11 PM daily, mobile.
 const STATS = [
   { value: `${SITE.yearsInBusiness}`, label: "Years in business" },
@@ -95,7 +95,7 @@ export default function HomePage() {
               </SecondaryButton>
             </div>
             <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-brand-100">
-              {["Quoted before we start", `${SITE.laborWarrantyDays} days on labor`, `${SITE.yearsInBusiness} years in business`].map(
+              {["Licensed Maryland locksmith", "Quoted before we start", `${SITE.laborWarrantyDays} days on labor`, `${SITE.yearsInBusiness} years in business`].map(
                 (item) => (
                   <li key={item} className="inline-flex items-center gap-2">
                     <BadgeCheck className="h-4 w-4 text-accent-400" aria-hidden="true" />
@@ -240,6 +240,7 @@ export default function HomePage() {
               <CheckList
                 items={[
                   "We come to you",
+                  "Licensed Maryland locksmith",
                   "Quoted before we start",
                   "30 days on labor",
                   `${SITE.yearsInBusiness} years in business`,

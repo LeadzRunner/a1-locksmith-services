@@ -12,8 +12,11 @@ export const SITE = {
   // Placeholder until the real address is supplied.
   email: "info@locksmithmontgomeryvillage.com",
   region: "Montgomery County, MD",
-  // Shown in the footer when set.
-  licenseNumber: null as string | null,
+  // Legal name on the Maryland locksmith license; trade name is `name`.
+  legalName: "A1 Super Services LLC",
+  // MD Locksmiths Licensing Program, card seen 2026-12-12. Expires 2027-01-13: confirm renewal.
+  // Bus. Reg. §12.5-401: licensee name + number must appear on ads (shown in the footer).
+  licenseNumber: "297" as string | null,
   yearsInBusiness: "10+",
   // No prices anywhere: "quoted before we start".
   laborWarrantyDays: 30,

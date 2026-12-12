@@ -34,7 +34,7 @@ export function Footer() {
           )}
           {SITE.licenseNumber && (
             <p className="mt-3 text-sm text-slate-300">
-              Maryland locksmith license: {SITE.name}, #{SITE.licenseNumber}
+              Maryland Locksmith License #{SITE.licenseNumber} · {SITE.legalName}, d/b/a {SITE.name}
             </p>
           )}
         </div>

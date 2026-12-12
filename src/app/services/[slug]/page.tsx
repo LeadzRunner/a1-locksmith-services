@@ -77,7 +77,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <PhoneButton label="Call for a quote" />
               </div>
               <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-brand-100">
-                {["Quoted before we start", `${SITE.laborWarrantyDays} days on labor`, `${SITE.yearsInBusiness} years in business`].map((t) => (
+                {["Licensed Maryland locksmith", "Quoted before we start", `${SITE.laborWarrantyDays} days on labor`, `${SITE.yearsInBusiness} years in business`].map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
                     <BadgeCheck className="h-4 w-4 text-accent-400" aria-hidden="true" />
                     {t}

@@ -9,7 +9,7 @@ import { SERVICES } from "@/data/services";
 import { HOW_IT_WORKS } from "@/data/content";
 import { CtaBand, PageHero, PhoneButton } from "@/components/ui";
 
-// DRAFT. Only confirmed facts: 10+ years, mobile (no address), the services,
+// DRAFT. Only confirmed facts: MD license #297, 10+ years, mobile (no address), the services,
 // price before work, 30 days on labor, hours.
 // [NEED from client: owner first name / short story, if he wants one]
 export const metadata: Metadata = {
@@ -48,6 +48,10 @@ export default function AboutPage() {
           <p>
             We&rsquo;re available every day, {SITE.hours[0]?.display}. You get the price before any work starts, and
             our labor is covered for {SITE.laborWarrantyDays} days.
+          </p>
+          <p>
+            We&rsquo;re a licensed Maryland locksmith: {SITE.legalName}, doing business as {SITE.name}, holds
+            Maryland locksmith license #{SITE.licenseNumber}.
           </p>
         </div>
 
