@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* Red, white and blue (owner, 2026-12-11). Navy = structure and links,
+   red = calls to action with WHITE text (accent-600 #c8102e on white text 5.9:1),
+   accent-400 = light red for icons/text on navy (contrast >= 4.5:1 on brand-900).
+   brand-500 link blue #1f4f9a on white 8.2:1. Layout from the Bethesda client site. */
+@theme {
+  --color-brand-50: #eff4fb;
+  --color-brand-100: #dce6f5;
+  --color-brand-200: #b9cdea;
+  --color-brand-300: #8aa9d8;
+  --color-brand-400: #5a82c0;
+  --color-brand-500: #1f4f9a;
+  --color-brand-600: #1b4486;
+  --color-brand-700: #173a73;
+  --color-brand-800: #142f5e;
+  --color-brand-900: #10264d;
+  --color-brand-950: #0a1830;
+
+  --color-accent-50: #fdf2f3;
+  --color-accent-100: #fbe1e4;
+  --color-accent-200: #f6c1c7;
+  --color-accent-300: #f19aa4;
+  --color-accent-400: #ff9aa3;
+  --color-accent-600: #c8102e;
+  --color-accent-700: #a50d26;
+  --color-accent-800: #8a0b20;
+  --color-gold-300: #f8b4bb;
+
+  --color-ink: #1b2533;
+  --color-muted: #535f6e;
+  --color-surface: #f4f6f9;
+  --color-ink-50: #f8f9fa;
+  --color-ink-100: #eff1f4;
+  --color-ink-200: #e1e5ea;
+  --color-ink-600: #535f6e;
+
+  --shadow-card: 0 1px 2px rgba(16, 38, 77, 0.04), 0 8px 24px -12px rgba(16, 38, 77, 0.18);
+  --shadow-lift: 0 4px 8px rgba(16, 38, 77, 0.06), 0 20px 40px -16px rgba(16, 38, 77, 0.28);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem; /* clears the sticky header on anchor jumps */
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    color: var(--color-ink);
+    background: #ffffff;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brand-700);
+    color: #fff;
+  }
+}
+
+/* Visible keyboard focus on light and dark backgrounds */
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--color-accent-600);
+}
+
+@layer components {
+  .section {
+    padding-block: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 5rem;
+    }
+  }
+  .section-tight {
+    padding-block: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .section-tight {
+      padding-block: 3.5rem;
+    }
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-brand-700 uppercase ring-1 ring-brand-100 ring-inset;
+  }
+  .eyebrow-invert {
+    @apply inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-white uppercase ring-1 ring-white/20 ring-inset;
+  }
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, var(--color-brand-800) 0%, var(--color-brand-950) 100%);
+  }
+  /* Long-form copy (town pages, blog posts) */
+  .prose-brand {
+    @apply text-[15.5px] leading-7 text-ink md:text-base md:leading-[1.85];
+  }
+  .prose-brand h2 {
+    @apply mt-10 text-2xl font-bold text-brand-900 md:text-3xl;
+  }
+  .prose-brand h3 {
+    @apply mt-8 text-xl font-bold text-brand-900;
+  }
+  .prose-brand p + p,
+  .prose-brand h2 + p,
+  .prose-brand h3 + p {
+    @apply mt-4;
+  }
+  .prose-brand ul {
+    @apply mt-4 list-disc space-y-2 pl-5;
+  }
+  .prose-brand ol {
+    @apply mt-4 list-decimal space-y-2 pl-5;
+  }
+  .prose-brand a {
+    @apply font-medium text-brand-500 underline decoration-brand-300 underline-offset-4 hover:text-brand-800;
+  }
+  .prose-brand strong {
+    @apply font-semibold text-brand-900;
+  }
+}
+
+/* Scroll-reveal: hidden state only when JS ran (html.js), so crawlers and
+   no-JS visitors always see everything. Reduced motion disables it. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.js .reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
