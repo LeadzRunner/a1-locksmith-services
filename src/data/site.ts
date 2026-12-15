@@ -9,8 +9,8 @@ export const SITE = {
     display: "(301) 292-7999",
     href: "tel:+13012927999",
   },
-  // Client email, supplied by Kobi 2026-12-12.
-  email: "a1locksmithmontgomeryvillage@gmail.com",
+  // Client email. The "g" in "locksmitg" is the real spelling, confirmed by Kobi 2026-12-15.
+  email: "a1locksmitgservices@gmail.com",
   region: "Montgomery County, MD",
   // Legal name on the Maryland locksmith license; trade name is `name`.
   legalName: "A1 Super Services LLC",

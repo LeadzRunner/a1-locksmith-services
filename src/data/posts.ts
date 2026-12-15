@@ -3,6 +3,7 @@
 // experience, no prices, no response-time claims. Byline = business name.
 // datePublished = draft date; set it to the real go-live date at launch and
 // change dateModified only when facts or advice materially change.
+import { SITE } from "./site";
 import { SRC, type Source } from "./sources";
 
 export type Block =
@@ -90,6 +91,51 @@ export const POSTS: Post[] = [
       { type: "p", text: "Rekeying is usually enough: it makes the old keys useless and leaves the hardware in place. If a door was damaged, the frame and strike need repair so the new lock holds." },
     ],
     sources: [SRC.dvLocks, SRC.mdLaw],
+  },
+  {
+    slug: "check-maryland-locksmith-license",
+    title: "How to Check a Maryland Locksmith's License",
+    description:
+      "Maryland requires locksmiths to be licensed. How to look up a license, what to ask on the phone, what ID to expect, and what your invoice must show.",
+    h1: "How to check a Maryland locksmith's license before you call",
+    excerpt: "Maryland licenses locksmiths, and you can look one up for free. Here's how, plus what to ask and what your invoice must show.",
+    datePublished: "2026-12-15",
+    photo: "mobile-locksmith-van-workbench",
+    service: "house-lockout",
+    towns: ["bethesda", "rockville", "silver-spring", "gaithersburg"],
+    blocks: [
+      { type: "p", text: "Before you let someone work on your locks, you can check that they're licensed. Maryland licenses locksmiths under Title 12.5 of the Business Regulation Article, and the state has a free online search." },
+      { type: "h2", text: "How to look up a license" },
+      { type: "ol", items: [
+        "Ask for the business name and Maryland locksmith license number.",
+        "Open the Maryland Department of Labor's locksmith license search, linked under Sources on this page.",
+        "Search by license number, business name, the licensee's last name, or city or ZIP code.",
+        "Check that the name in the result matches the name you were given. The search covers active licensees.",
+      ] },
+      { type: "callout", text: `You can check us the same way: ${SITE.legalName}, doing business as ${SITE.name}, Maryland locksmith license #${SITE.licenseNumber}.` },
+      { type: "p", text: "A business may be licensed under a company name that differs from the name it advertises. If the names don't match, ask which name is on the license." },
+      { type: "h2", text: "What Maryland requires" },
+      { type: "ul", items: [
+        "Locksmith businesses must be licensed, and employees who do the work must be registered",
+        "Locksmiths and their employees must carry an ID card, which you may ask to see",
+        "Licensees must keep at least $300,000 in general liability insurance",
+        "Ads and business cards must show the licensed locksmith's name and license number",
+      ] },
+      { type: "p", text: "Some work is exempt from the licensing law, including key duplication." },
+      { type: "h2", text: "Questions to ask on the phone" },
+      { type: "ol", items: [
+        "What is the business name and Maryland license number?",
+        "What will this job cost, including the service call?",
+        "Will I get an itemized invoice?",
+      ] },
+      { type: "h2", text: "What your invoice must show" },
+      { type: "p", text: "Maryland requires an itemized invoice. It should list the service address, the type of lock, the vehicle identification number for car work, the price quoted before the job and the amount you paid. The state's consumer advisory says it should also show your name and the locksmith's license number." },
+      { type: "h2", text: "Expect to show ID" },
+      { type: "p", text: "The same advisory tells customers to expect to show identification confirming their right to enter the property. It's a normal part of the job." },
+      { type: "h2", text: "If something goes wrong" },
+      { type: "p", text: "The state suggests trying to resolve a dispute with the company first. If that doesn't work, you can file a complaint with the Maryland Locksmith Licensing Program at 410-230-6159." },
+    ],
+    sources: [SRC.mdLookup, SRC.mdAdvisory, SRC.mdLicensing, SRC.mdFaq, SRC.mdAds, SRC.mdLaw, SRC.mdExempt],
   },
   {
     slug: "push-to-start-car-wont-start-key-fob",

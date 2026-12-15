@@ -5,6 +5,9 @@ export type Source = { label: string; url: string };
 
 export const SRC = {
   mdAdvisory: { label: "Maryland Department of Labor: Locksmith consumer advisory", url: "https://dllr.state.md.us/license/locksmiths/lockadvisory.shtml" },
+  mdLookup: { label: "Maryland Department of Labor: Locksmith license search", url: "https://www.dllr.state.md.us/cgi-bin/ElectronicLicensing/OP_search/OP_search.cgi?calling_app=LOCKSMITH::LOCKSMITH_qselect" },
+  mdFaq: { label: "Maryland Department of Labor: Locksmith licensing FAQs", url: "https://www.labor.maryland.gov/License/locksmiths/locklicfaqs.shtml" },
+  mdAds: { label: "Maryland Department of Labor: Locksmith advertising rules", url: "https://www.labor.maryland.gov/license/locksmiths/lockad.shtml" },
   mdLicensing: { label: "Maryland Department of Labor: Locksmith licensing", url: "https://www.labor.maryland.gov/license/locksmiths/" },
   mdLaw: { label: "Maryland Department of Labor: Locksmith law (Business Regulation Title 12.5)", url: "https://www.labor.maryland.gov/License/law/locksmithlaw.shtml" },
   mdExempt: { label: "Maryland Department of Labor: Locksmith licensing exemptions", url: "https://www.labor.maryland.gov/License/locksmiths/lockexempt.shtml" },
