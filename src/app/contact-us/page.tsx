@@ -10,9 +10,9 @@ import { CtaBand, PageHero, PhoneButton } from "@/components/ui";
 
 // Mobile business: no address or map (owner, 2026-12-11). Email is a placeholder.
 export const metadata: Metadata = {
-  title: { absolute: "Contact A1 Locksmith Services | (301) 292-7999" },
+  title: { absolute: `Contact A1 Locksmith Services | ${SITE.phone.display}` },
   description:
-    "Call A1 Locksmith Services at (301) 292-7999, every day 6 AM to 11 PM, for lockouts, locks, keys and car keys in Montgomery County and College Park, MD.",
+    `Call A1 Locksmith Services at ${SITE.phone.display}, every day 6 AM to 11 PM, for lockouts, locks, keys and car keys in Montgomery County and College Park, MD.`,
   alternates: { canonical: "/contact-us/" },
 };
 
