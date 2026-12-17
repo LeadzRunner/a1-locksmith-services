@@ -26,6 +26,12 @@ export const metadata: Metadata = {
   },
 };
 
+// Google tag (loads the GA4 tag configured inside this container).
+const GOOGLE_TAG_ID = "GTM-KT2DKL4B";
+const GOOGLE_TAG_INIT = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 export const viewport: Viewport = {
   themeColor: "#10264d",
 };
@@ -33,6 +39,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${montserrat.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: GOOGLE_TAG_INIT }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         {/* Enables scroll-reveal styles only when JS runs (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -43,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <StickyCallBar />
         <JsonLd data={siteGraph()} />
-        {/* Tracking (GTM / call tracking) added later with the measurement skill. */}
+        {/* Call tracking added later with the measurement skill. */}
       </body>
     </html>
   );
