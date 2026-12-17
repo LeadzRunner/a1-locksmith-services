@@ -4,7 +4,7 @@
 
 export const SITE = {
   name: "A1 Locksmith Services",
-  url: "https://locksmithmontgomeryvillage.com",
+  url: "https://www.a1locksmithservices.com",
   phone: {
     display: "(301) 292-7999",
     href: "tel:+13012927999",
